@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack | Personal Finance Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <span>💰</span>
+            <div>
+                <h1>FinTrack</h1>
+                <p>Personal Finance Dashboard</p>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <span id="currentDate"></span>
+            <button id="themeToggle">🌙 Dark Mode</button>
+        </div>
+    </header>
+
+    <!-- Welcome -->
+    <section class="welcome">
+        <div>
+            <h2>Welcome to FinTrack 👋</h2>
+            <p>Manage your money smarter. Track every rupee.</p>
+        </div>
+
+        <button class="export-btn" id="exportBtn">
+            📥 Export CSV
+        </button>
+    </section>
+
+    <!-- Summary Cards -->
+    <section class="summary">
+
+        <div class="summary-card balance-card">
+            <p>Total Balance</p>
+            <h2 id="totalBalance">₹0.00</h2>
+            <span>Available balance</span>
+        </div>
+
+        <div class="summary-card income-card">
+            <p>Total Income</p>
+            <h2 id="totalIncome">₹0.00</h2>
+            <span>Money received</span>
+        </div>
+
+        <div class="summary-card expense-card">
+            <p>Total Expenses</p>
+            <h2 id="totalExpense">₹0.00</h2>
+            <span>Money spent</span>
+        </div>
+
+        <div class="summary-card savings-card">
+            <p>Monthly Savings</p>
+            <h2 id="monthlySavings">₹0.00</h2>
+            <span>Income minus expenses</span>
+        </div>
+
+    </section>
+
+    <!-- Budget Planner -->
+    <section class="budget-section">
+
+        <h2>🎯 Monthly Budget Planner</h2>
+
+        <div class="budget-controls">
+            <div>
+                <label for="budgetInput">Set Monthly Budget (₹)</label>
+                <input type="number" id="budgetInput"
+                       min="0" step="0.01"
+                       placeholder="Enter budget">
+            </div>
+
+            <button id="setBudgetBtn">Set Budget</button>
+        </div>
+
+        <div class="budget-details">
+            <div>
+                <span>Budget</span>
+                <strong id="budgetAmount">₹0.00</strong>
+            </div>
+
+            <div>
+                <span>Spent</span>
+                <strong id="budgetSpent">₹0.00</strong>
+            </div>
+
+            <div>
+                <span>Remaining</span>
+                <strong id="budgetRemaining">₹0.00</strong>
+            </div>
+        </div>
+
+        <div class="progress-bg">
+            <div class="progress-bar" id="budgetProgress"></div>
+        </div>
+
+        <p id="budgetMessage">Set a budget to start tracking your spending.</p>
+
+    </section>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Transaction Form -->
+        <section class="panel form-panel">
+
+            <h2 id="formTitle">➕ Add Transaction</h2>
+
+            <form id="transactionForm">
+
+                <label>Description</label>
+                <input type="text" id="description"
+                       placeholder="e.g. Shopping, Salary"
+                       maxlength="60" required>
+
+                <label>Amount (₹)</label>
+                <input type="number" id="amount"
+                       placeholder="Enter amount"
+                       min="0.01" step="0.01" required>
+
+                <label>Transaction Type</label>
+                <select id="type">
+                    <option value="expense">Expense</option>
+                    <option value="income">Income</option>
+                </select>
+
+                <label>Category</label>
+                <select id="category">
+                    <option value="Food">Food</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Education">Education</option>
+                    <option value="Health">Health</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Business">Business</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label>Date</label>
+                <input type="date" id="transactionDate" required>
+
+                <div class="form-buttons">
+                    <button type="submit" id="submitBtn">
+                        Add Transaction
+                    </button>
+
+                    <button type="button" id="cancelEditBtn" hidden>
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Transactions -->
+        <section class="panel history-panel">
+
+            <h2>📋 Transaction History</h2>
+
+            <div class="filters">
+
+                <input type="search" id="searchInput"
+                       placeholder="Search transactions...">
+
+                <select id="filterType">
+                    <option value="all">All Types</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+
+                <select id="filterCategory">
+                    <option value="all">All Categories</option>
+                    <option value="Food">Food</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Education">Education</option>
+                    <option value="Health">Health</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Business">Business</option>
+                    <option value="Other">Other</option>
+                </select>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactionList"></tbody>
+                </table>
+
+            </div>
+
+            <p id="emptyMessage">No transactions found.</p>
+
+        </section>
+
+    </main>
+
+    <!-- Analytics -->
+    <section class="analytics">
+
+        <h2>📊 Financial Analytics</h2>
+
+        <div class="month-selector">
+            <label for="reportMonth">Select Month:</label>
+            <input type="month" id="reportMonth">
+        </div>
+
+        <div class="report-cards">
+
+            <div class="report-card">
+                <span>Monthly Income</span>
+                <h3 id="reportIncome">₹0.00</h3>
+            </div>
+
+            <div class="report-card">
+                <span>Monthly Expenses</span>
+                <h3 id="reportExpense">₹0.00</h3>
+            </div>
+
+            <div class="report-card">
+                <span>Monthly Savings</span>
+                <h3 id="reportSavings">₹0.00</h3>
+            </div>
+
+        </div>
+
+        <div class="charts">
+
+            <div class="chart-box">
+                <h3>Expense Distribution</h3>
+                <canvas id="expenseChart"></canvas>
+            </div>
+
+            <div class="chart-box">
+                <h3>Monthly Income vs Expenses</h3>
+                <canvas id="monthlyChart"></canvas>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>FinTrack | Personal Finance Management Application</p>
+        <p>Built with HTML, CSS and JavaScript</p>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
