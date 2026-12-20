@@ -24,5 +24,4 @@ A smart and responsive web application to manage personal finances.
 2. Open the project folder.
 3. Open `index.html` in your browser.
 
-## 👩‍💻 Developer
-Created as a personal finance management project.
+
